@@ -1,0 +1,42 @@
+---
+title: "Cercospora Leaf Spot Risk for Sugar Beet"
+subtitle: "North Dakota & Minnesota NDAWN stations"
+---
+
+```{=html}
+<div data-cls-page="home"></div>
+<div id="season-banner"></div>
+```
+
+::: {.cls-controls}
+```{=html}
+<div><label for="sel-season">Season</label><select id="sel-season"></select></div>
+<div><label for="sel-date">Date</label><select id="sel-date"></select></div>
+<div><label for="sel-variant">Onset model version</label><select id="sel-variant"></select></div>
+<div><label for="sel-layer">Onset map shows</label><select id="sel-layer"><option value="idx">Daily onset risk index</option><option value="fav7">Favorable days, last 7 days</option><option value="cum">Favorable days since season start</option></select></div>
+```
+:::
+
+```{=html}
+<p><b>Showing: <span id="date-label">…</span></b></p>
+<div class="map-grid">
+ <div><div class="map-title">NDAWN Cercospora DIV — 2-day total</div><div id="map-div" class="cls-map"></div><div id="legend-div" class="legend"></div></div>
+ <div><div class="map-title">Infection onset risk <span class="exp-tag">EXPERIMENTAL</span></div><div id="map-onset" class="cls-map"></div><div id="legend-onset" class="legend"></div></div>
+</div>
+```
+
+
+## How to read these maps
+
+- **NDAWN DIV (left)** is the established Cercospora model run by NDAWN (Daily Infection Values, based on hours of high canopy humidity and temperature, noon to noon). The 2-day total is shown: **0–3 low** (disease development unlikely), **4–6 moderate to high** (likely), **7+ very high** (almost certain). It tracks conditions that favor disease *development* once infection is underway, starting about June 15.
+- **Infection onset risk (right, experimental)** is a new preliminary model meant to flag the **start** of infection in spring. It counts a day as *favorable* when leaves are likely wet (rain or dew) for **more than 4 consecutive hours while the air is above 50 °F**, and gives a higher score when it is warmer and when there is more rain. See the [model page](onset-model.qmd) for details and versions.
+- Click any station for details. Use the date and season selectors to review past days. These maps are a decision aid; always confirm with field scouting and follow your sugar cooperative's and Extension recommendations.
+
+## Station table
+
+```{=html}
+<div class="cls-controls"><div><label for="tbl-filter">Filter stations</label><input id="tbl-filter" placeholder="e.g. Fargo"></div>
+<div><label for="tbl-state">State</label><select id="tbl-state"><option value="">All</option><option>ND</option><option>MN</option><option>MT</option></select></div></div>
+<div class="cls-table-wrap"><table id="station-table" class="cls-table"></table></div>
+<p style="font-size:.8rem;color:#666">Click a column heading to sort. Data generated <span id="generated"></span> (UTC).</p>
+```

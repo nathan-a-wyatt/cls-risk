@@ -1,0 +1,18 @@
+.cls-controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin:.5rem 0 1rem}
+.cls-controls label{font-size:.85rem;font-weight:600;display:block}
+.cls-controls select,.cls-controls input{padding:.25rem .4rem}
+.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:900px){.map-grid{grid-template-columns:1fr}}
+.cls-map{height:480px;border:1px solid #ccc;border-radius:6px}
+.map-title{font-size:1.05rem;font-weight:700;margin:.2rem 0}
+.exp-tag{background:#b35806;color:#fff;font-size:.7rem;padding:.1rem .4rem;border-radius:3px;vertical-align:middle;margin-left:.3rem}
+.legend{display:flex;flex-wrap:wrap;gap:.6rem;font-size:.82rem;margin:.4rem 0}
+.legend span.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:middle;border:1px solid #555}
+.cls-banner{background:#fff3cd;border:1px solid #e0c36b;padding:.6rem .9rem;border-radius:6px;margin-bottom:1rem}
+.cls-table-wrap{max-height:560px;overflow:auto;border:1px solid #ddd}
+table.cls-table{border-collapse:collapse;width:100%;font-size:.85rem}
+table.cls-table th{position:sticky;top:0;background:#f3f3f3;cursor:pointer;white-space:nowrap}
+table.cls-table th,table.cls-table td{padding:.25rem .5rem;border-bottom:1px solid #eee;text-align:right}
+table.cls-table td:first-child,table.cls-table th:first-child,table.cls-table td:nth-child(2){text-align:left}
+.pill{padding:.05rem .45rem;border-radius:9px;font-size:.78rem;color:#000}
+.chart-box{position:relative;height:380px}

@@ -1,0 +1,34 @@
+project:
+  type: website
+  resources:
+    - assets/
+    - data/site/
+    - data/archive/
+
+website:
+  title: "Cercospora Leaf Spot Risk — ND & MN"
+  site-url: "https://nathan-a-wyatt.github.io/cls-risk/"
+  repo-url: "https://github.com/nathan-a-wyatt/cls-risk"
+  navbar:
+    background: primary
+    left:
+      - href: index.qmd
+        text: Home
+      - href: onset-model.qmd
+        text: Infection Onset Model (experimental)
+      - href: historical.qmd
+        text: Historical
+      - href: about.qmd
+        text: About
+  page-footer:
+    left: "Weather data: [NDAWN](https://ndawn.ndsu.nodak.edu). Experimental research product — not a substitute for field scouting."
+    right: "[Source on GitHub](https://github.com/nathan-a-wyatt/cls-risk)"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: false
+    page-layout: full
+    html-table-processing: none
+    include-in-header: assets/header.html

@@ -1,0 +1,84 @@
+name: Update data and publish
+
+on:
+  schedule:
+    # 19:15 UTC = 1:15 pm CDT, after NDAWN's noon-to-noon day closes. May-Sep, plus Oct 1 to finalize Sep 30.
+    - cron: "15 19 * 5-9 *"
+    - cron: "15 19 1 10 *"
+  workflow_dispatch:
+    inputs:
+      fetch:
+        description: "Download NDAWN data and recompute models"
+        type: boolean
+        default: true
+      season:
+        description: "Season to (re)compute, e.g. 2026 (blank = current year)"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/archive/**"
+      - "data/site/**"
+      - "README.md"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: cls-update
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Download NDAWN data and run models
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.fetch)
+        run: |
+          if [ -n "${{ inputs.season }}" ]; then
+            python src/update.py --season "${{ inputs.season }}"
+          else
+            python src/update.py
+          fi
+
+      - name: Build site data
+        run: python src/build_site_data.py
+
+      - name: Commit updated archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then echo "No data changes"; else git commit -m "Data update $(date -u +%F)" && git push; fi
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Render site
+        run: quarto render
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

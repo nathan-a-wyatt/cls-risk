@@ -1,0 +1,62 @@
+---
+title: "Infection onset risk model"
+subtitle: "EXPERIMENTAL — preliminary model under evaluation"
+---
+
+```{=html}
+<div data-cls-page="params"></div>
+```
+
+::: {.callout-warning}
+This model is a **preliminary research tool** being evaluated over several growing seasons against field observations of Cercospora leaf spot onset. Treat it as an early-warning indicator, not a spray recommendation.
+:::
+
+## Why a separate onset model?
+
+NDAWN's Daily Infection Value (DIV) model does a good job of tracking when weather favors Cercospora leaf spot *development* and when symptoms show up, but it was not designed to predict when infection **starts** in spring. Recent work shows:
+
+1. **Temperature:** spores of *Cercospora beticola* germinate once air temperature is **above 50 °F**, and germination rate increases as temperature rises.
+2. **Free water:** germination depends on **free water on the leaf** (rain or dew) much more than on humidity alone.
+3. **Duration:** leaves need to stay wet for **more than about 4 hours** for infection to begin.
+
+## How it works (daily, for each NDAWN station)
+
+All numbers below are the defaults for version v1 and can be changed in `config/model_params.yml`.
+
+1. **Day window.** Each day runs noon to noon (Central Standard Time) and carries the ending date, the same as NDAWN's DIV, so an overnight dew period stays within one day.
+2. **Wet hours.** An hour counts as *wet* if any of these is true:
+   - measurable rain (≥ 0.01 in) fell that hour;
+   - relative humidity ≥ 90 % (dew proxy); or
+   - air temperature minus dew point ≤ 3.6 °F (2 °C) (dew-formation proxy).
+3. **Warm wet hours.** Only wet hours with air temperature **above 50 °F** count.
+4. **Favorable day.** The longest unbroken run of warm wet hours must be **longer than 4 hours**.
+5. **Daily onset risk index (0–10).** Not favorable = 0. A favorable day scores 2 plus up to 8 more from a weighted mix of:
+   - *temperature factor* (50 % weight): mean temperature during the wet run, from 0 at 50 °F to 1 at 80 °F;
+   - *duration factor* (30 %): wet-run length, from 0 at the 4-hour minimum to 1 at 12 hours;
+   - *rain factor* (20 %): daily rain, from 0 to 1 at 0.5 inch.
+
+   Risk classes: **low** (above 0 but under 4), **moderate** (4 to under 7), **high** (7+).
+6. **Accumulation.** The site also shows favorable days in the last 7 days and the **cumulative number of favorable days since May 1**.
+
+Hours with missing data count as dry and break a wet run. Days missing more than 6 hourly records show as "no data".
+
+## Model versions shown side by side
+
+```{=html}
+<ul id="variant-list"></ul>
+```
+
+## Parameters (live from config/model_params.yml)
+
+Highlighted rows differ between versions.
+
+```{=html}
+<div class="cls-table-wrap"><table id="param-table" class="cls-table"></table></div>
+```
+
+## Assumptions and limitations
+
+- **No direct leaf-wetness sensor.** NDAWN stations do not provide leaf-wetness data in their standard hourly tables, so dew is estimated from relative humidity and dew-point depression measured at about 5 ft (1.5 m). Leaves in a closed canopy may stay wet longer than these proxies suggest, and open canopies early in the season may dry sooner.
+- Rain is hourly total rainfall from the station's tipping-bucket gauge. Irrigation and very local showers are not captured.
+- Wet periods that cross noon are split between two days.
+- The station network is denser in North Dakota than in Minnesota.

@@ -1,0 +1,148 @@
+{
+ "generated": "2026-12-12T18:24Z",
+ "seasons": [
+  2026,
+  2025
+ ],
+ "variants": [
+  {
+   "key": "v1_base",
+   "label": "v1 base",
+   "description": "Leaves wet from rain or dew; >4 consecutive wet hours above 50 F."
+  },
+  {
+   "key": "v2_wet6",
+   "label": "v2 stricter wetness (>6 h)",
+   "description": "Same as v1 but needs more than 6 consecutive wet hours above 50 F."
+  },
+  {
+   "key": "v3_rain_only",
+   "label": "v3 rain only",
+   "description": "Leaf wetness from rain only (no dew); leaves assumed wet 3 h after rain stops."
+  }
+ ],
+ "default_variant": "v1_base",
+ "season_window": {
+  "start": "05-01",
+  "end": "09-30",
+  "day_end_hour_cst": 12
+ },
+ "params": {
+  "v1_base": {
+   "wetness": {
+    "rain_threshold_in": 0.01,
+    "rain_carryover_hours": 0,
+    "use_rh": true,
+    "rh_threshold_pct": 90,
+    "use_dewpoint_depression": true,
+    "dewpoint_depression_f": 3.6,
+    "dew_night_only": false,
+    "night_start_hour_cst": 20,
+    "night_end_hour_cst": 8
+   },
+   "temperature": {
+    "min_f": 50,
+    "optimum_f": 80
+   },
+   "favorable_day": {
+    "min_wet_hours": 4
+   },
+   "index": {
+    "favorable_base": 2,
+    "weight_temperature": 0.5,
+    "weight_duration": 0.3,
+    "weight_rain": 0.2,
+    "full_duration_hours": 12,
+    "full_rain_in": 0.5,
+    "classes": {
+     "low": 0.01,
+     "moderate": 4,
+     "high": 7
+    }
+   }
+  },
+  "v2_wet6": {
+   "wetness": {
+    "rain_threshold_in": 0.01,
+    "rain_carryover_hours": 0,
+    "use_rh": true,
+    "rh_threshold_pct": 90,
+    "use_dewpoint_depression": true,
+    "dewpoint_depression_f": 3.6,
+    "dew_night_only": false,
+    "night_start_hour_cst": 20,
+    "night_end_hour_cst": 8
+   },
+   "temperature": {
+    "min_f": 50,
+    "optimum_f": 80
+   },
+   "favorable_day": {
+    "min_wet_hours": 6
+   },
+   "index": {
+    "favorable_base": 2,
+    "weight_temperature": 0.5,
+    "weight_duration": 0.3,
+    "weight_rain": 0.2,
+    "full_duration_hours": 14,
+    "full_rain_in": 0.5,
+    "classes": {
+     "low": 0.01,
+     "moderate": 4,
+     "high": 7
+    }
+   }
+  },
+  "v3_rain_only": {
+   "wetness": {
+    "rain_threshold_in": 0.01,
+    "rain_carryover_hours": 3,
+    "use_rh": false,
+    "rh_threshold_pct": 90,
+    "use_dewpoint_depression": false,
+    "dewpoint_depression_f": 3.6,
+    "dew_night_only": false,
+    "night_start_hour_cst": 20,
+    "night_end_hour_cst": 8
+   },
+   "temperature": {
+    "min_f": 50,
+    "optimum_f": 80
+   },
+   "favorable_day": {
+    "min_wet_hours": 4
+   },
+   "index": {
+    "favorable_base": 2,
+    "weight_temperature": 0.5,
+    "weight_duration": 0.3,
+    "weight_rain": 0.2,
+    "full_duration_hours": 12,
+    "full_rain_in": 0.5,
+    "classes": {
+     "low": 0.01,
+     "moderate": 4,
+     "high": 7
+    }
+   }
+  }
+ },
+ "classes": {
+  "v1_base": {
+   "low": 0.01,
+   "moderate": 4,
+   "high": 7
+  },
+  "v2_wet6": {
+   "low": 0.01,
+   "moderate": 4,
+   "high": 7
+  },
+  "v3_rain_only": {
+   "low": 0.01,
+   "moderate": 4,
+   "high": 7
+  }
+ }
+}

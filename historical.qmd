@@ -1,0 +1,42 @@
+---
+title: "Historical seasons"
+---
+
+```{=html}
+<div data-cls-page="historical"></div>
+```
+
+::: {.cls-controls}
+```{=html}
+<div><label for="sel-season">Season</label><select id="sel-season"></select></div>
+<div style="min-width:260px"><label for="rng-date">Date (drag)</label><input type="range" id="rng-date" min="0" max="0" value="0" style="width:100%"></div>
+<div><label for="sel-variant">Onset model version</label><select id="sel-variant"></select></div>
+<div><label for="sel-layer">Onset map shows</label><select id="sel-layer"><option value="idx">Daily onset risk index</option><option value="fav7">Favorable days, last 7 days</option><option value="cum">Favorable days since season start</option></select></div>
+```
+:::
+
+```{=html}
+<p><b>Showing: <span id="date-label">…</span></b></p>
+<div class="map-grid">
+ <div><div class="map-title">NDAWN Cercospora DIV — 2-day total</div><div id="map-div" class="cls-map"></div><div id="legend-div" class="legend"></div></div>
+ <div><div class="map-title">Infection onset risk <span class="exp-tag">EXPERIMENTAL</span></div><div id="map-onset" class="cls-map"></div><div id="legend-onset" class="legend"></div></div>
+</div>
+```
+
+
+## Station time series
+
+```{=html}
+<div class="cls-controls"><div><label for="sel-station">Station</label><select id="sel-station"></select></div></div>
+<div class="chart-box"><canvas id="ts-chart"></canvas></div>
+<p style="font-size:.85rem">Bars: NDAWN daily infection value (0–7). Solid lines: daily onset risk index (0–10) for each model version. Dashed lines: cumulative favorable days since season start (right axis).</p>
+```
+
+## Season summary by station
+
+Compare when each onset-model version first flagged a favorable day with when NDAWN's DIV first reached moderate (2-day ≥ 4) and very high (2-day ≥ 7) levels. Pair these with field disease-onset ratings to evaluate the models.
+
+```{=html}
+<p id="dl-links"></p>
+<div class="cls-table-wrap"><table id="summary-table" class="cls-table"></table></div>
+```

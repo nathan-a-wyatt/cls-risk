@@ -1,0 +1,34 @@
+---
+title: "About"
+---
+
+## Authors
+
+- **Nathan (Nate) Wyatt**, [AFFILIATION — edit about.qmd]
+- [Additional collaborators — edit about.qmd]
+
+Contact: [email — edit about.qmd]
+
+## Purpose
+
+This site provides Cercospora leaf spot (*Cercospora beticola*) risk information for sugar beet growers, agronomists and ag companies in North Dakota and Minnesota. It shows:
+
+1. The established **NDAWN Sugarbeet Cercospora Daily Infection Values (DIV)**, and
+2. An **experimental infection-onset risk model** (several versions) being evaluated over upcoming growing seasons.
+
+## Data sources
+
+- **NDAWN — North Dakota Agricultural Weather Network**, NDSU ([ndawn.ndsu.nodak.edu](https://ndawn.ndsu.nodak.edu)). Hourly air temperature, relative humidity, dew point and rainfall come from NDAWN's public CSV tables. The DIV values are **NDAWN's own computed values** from its [Sugarbeet Cercospora application](https://ndawn.ndsu.nodak.edu/sugarbeet-cercospora.html). See NDAWN's [Cercospora help page](https://ndawn.ndsu.nodak.edu/help-sugarbeet-cercospora.html) for the DIV method: hours with canopy RH ≥ 85 % and their mean canopy temperature, noon to noon, after Shane & Teng and the NDSU/University of Minnesota sugar beet Extension program.
+- **National Weather Service** forecasts are not used yet. A 2–3 day forecast view (as in ND Delta T) is a planned addition.
+
+## Updates and archive
+
+During the season (May 1 – Sep 30), a GitHub Action downloads NDAWN data every day, recomputes both models for the season, saves the station-by-day results as CSV files under [`data/archive/`](https://github.com/nathan-a-wyatt/cls-risk/tree/main/data/archive), and republishes the site. The archive is meant for checking the models against field disease ratings over multiple seasons.
+
+## Credits
+
+The site's design, NDAWN data-retrieval approach and GitHub Actions/Quarto publishing workflow are modeled on **ND Delta T** by R. A. Proulx (NDSU Extension), [raproulx.github.io/nddeltat](https://raproulx.github.io/nddeltat/) ([source](https://github.com/raproulx/nddeltat)). Maps use Leaflet with OpenStreetMap/CARTO base tiles. Charts use Chart.js.
+
+## Disclaimer
+
+This is an experimental research product, provided as is, with no warranty. Risk estimates rely on weather-station data that may be missing or in error, and they may not represent conditions in an individual field. Always scout fields and follow recommendations from your sugar cooperative's agronomists and Extension specialists. Use of this information is at the user's own risk.

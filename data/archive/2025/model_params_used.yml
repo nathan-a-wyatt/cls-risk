@@ -1,0 +1,99 @@
+# =====================================================================
+# Cercospora leaf spot (CLS) risk site — MODEL PARAMETERS
+# =====================================================================
+# This is the ONE file to edit to change the experimental "infection onset"
+# model. After editing, run the "Update data and publish" GitHub Action
+# (Actions tab -> Run workflow) or locally:
+#     python src/update.py --season 2026 && python src/build_site_data.py
+# Every season in data/archive/ is recomputed with the current parameters
+# when that season is re-run, and a copy of the parameters used is saved
+# next to the archive CSVs (model_params_used.yml).
+#
+# Units: temperature in degrees F, rain in inches, time in hours.
+# NDAWN hourly records are "hour ending", Central STANDARD Time (CST).
+# =====================================================================
+
+season:
+  # Infection-onset season window (month-day). Cumulative counts reset here.
+  start: "05-01"      # e.g. May 1 (could be set to a typical planting date)
+  end: "09-30"
+  # Days are summarized noon-to-noon CST (same as NDAWN's DIV), labeled with
+  # the ending date, so an overnight dew period stays in one "day".
+  day_end_hour_cst: 12
+
+# Stations with more than this many missing hourly records in a day get no
+# onset value for that day (shown as "no data").
+max_missing_hours: 6
+
+# Which variant is shown by default on the site.
+default_variant: v1_base
+
+# ---------------------------------------------------------------------
+# DEFAULTS — every variant starts from these values; a variant only needs
+# to list what it changes.
+# ---------------------------------------------------------------------
+defaults:
+  label: "v1 base"
+  description: "Leaves wet from rain or dew; >4 consecutive wet hours above 50 F."
+
+  wetness:
+    # An hour counts as WET (free water on leaves) if ANY enabled rule is true.
+    rain_threshold_in: 0.01      # measurable rain in that hour
+    rain_carryover_hours: 0      # extra hours leaves stay wet after a rain hour
+    use_rh: true                 # dew proxy 1: relative humidity
+    rh_threshold_pct: 90         #   RH >= this -> dew / wet leaves
+    use_dewpoint_depression: true  # dew proxy 2: air temp minus dew point
+    dewpoint_depression_f: 3.6   #   (T - Td) <= this (3.6 F = 2 C) -> dew
+    dew_night_only: false        # if true, dew proxies count only at night
+    night_start_hour_cst: 20     #   night = hour-ending >= 20:00 ...
+    night_end_hour_cst: 8        #   ... or <= 08:00 CST
+
+  temperature:
+    min_f: 50          # wet hours count only when air temp is ABOVE this (germination)
+    optimum_f: 80      # germination-rate factor rises linearly from min_f to here
+
+  favorable_day:
+    # Favorable (infection-onset) day: longest run of consecutive wet hours
+    # with temp > min_f must be GREATER THAN this many hours.
+    min_wet_hours: 4
+
+  index:
+    # Daily onset risk index, 0-10. Unfavorable day = 0.
+    # Favorable day = base + (10 - base) * weighted mean of three 0-1 factors:
+    #   temperature factor = (mean temp during longest wet run - min_f) / (optimum_f - min_f)
+    #   duration factor    = (longest wet run - min_wet_hours) / (full_duration_hours - min_wet_hours)
+    #   rain factor        = daily rain / full_rain_in
+    favorable_base: 2
+    weight_temperature: 0.5
+    weight_duration: 0.3
+    weight_rain: 0.2
+    full_duration_hours: 12
+    full_rain_in: 0.50
+    # Risk classes for the daily index (lower bound inclusive)
+    classes:
+      low: 0.01        # 0 = no risk (not favorable)
+      moderate: 4
+      high: 7
+
+# ---------------------------------------------------------------------
+# VARIANTS — shown side by side on the site. Add a new block to create a
+# new preliminary model; keys must be short (letters, digits, underscore).
+# ---------------------------------------------------------------------
+variants:
+  v1_base: {}
+
+  v2_wet6:
+    label: "v2 stricter wetness (>6 h)"
+    description: "Same as v1 but needs more than 6 consecutive wet hours above 50 F."
+    favorable_day:
+      min_wet_hours: 6
+    index:
+      full_duration_hours: 14
+
+  v3_rain_only:
+    label: "v3 rain only"
+    description: "Leaf wetness from rain only (no dew); leaves assumed wet 3 h after rain stops."
+    wetness:
+      use_rh: false
+      use_dewpoint_depression: false
+      rain_carryover_hours: 3
