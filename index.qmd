@@ -32,7 +32,7 @@ subtitle: "North Dakota & Minnesota NDAWN stations"
 - **Infection onset risk (right, experimental)** is a new preliminary model meant to flag the **start** of infection in spring. It counts a day as *favorable* when leaves are likely wet (rain or dew) for **more than 4 consecutive hours while the air is above 50 °F**, and gives a higher score when it is warmer and when there is more rain. See the [model page](onset-model.qmd) for details and versions.
 - Click any station for details. Use the date and season selectors to review past days. These maps are a decision aid; always confirm with field scouting and follow your sugar cooperative's and Extension recommendations.
 
-## Station table
+## Station table {#stations}
 
 ```{=html}
 <div class="cls-controls"><div><label for="tbl-filter">Filter stations</label><input id="tbl-filter" placeholder="e.g. Fargo"></div>
